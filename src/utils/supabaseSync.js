@@ -27,8 +27,8 @@ create policy "Users can update own workout vault"
   using (auth.uid() = user_id) with check (auth.uid() = user_id);`;
 
 export function getSupabaseConfig() {
-  const envUrl = import.meta.env.VITE_SUPABASE_URL?.trim() || '';
-  const envKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || '';
+  const envUrl = (import.meta.env.VITE_SUPABASE_URL || import.meta.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+  const envKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || import.meta.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || import.meta.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY || '').trim();
   if (envUrl && envKey && !envUrl.includes('your-project-ref')) {
     return { url: envUrl, anonKey: envKey, source: 'env' };
   }

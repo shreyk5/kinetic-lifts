@@ -17,14 +17,7 @@ export function createInitialState() {
       notation: 'dual',    // 'rpe' | 'rir' | 'dual'
     },
     customExercises: [],
-    bodyweightLogs: [
-      { id: 'bw-1', date: daysAgoISO(35), weightKg: 76.4, note: 'Start of lean bulk block' },
-      { id: 'bw-2', date: daysAgoISO(28), weightKg: 76.8, note: 'Morning fasted' },
-      { id: 'bw-3', date: daysAgoISO(21), weightKg: 77.1, note: 'Morning fasted' },
-      { id: 'bw-4', date: daysAgoISO(14), weightKg: 77.5, note: 'Post rest day' },
-      { id: 'bw-5', date: daysAgoISO(7), weightKg: 77.8, note: 'Steady climb' },
-      { id: 'bw-6', date: daysAgoISO(0), weightKg: 78.0, note: 'Current check-in' },
-    ],
+    bodyweightLogs: [],
     templates: [
       {
         id: 'tpl-upper-cali',
@@ -161,157 +154,7 @@ export function createInitialState() {
         ],
       },
     ],
-    workouts: [
-      {
-        id: 'wk-seed-1',
-        templateId: 'tpl-upper-cali',
-        name: 'Upper A — Weighted Calisthenics & Press',
-        date: daysAgoISO(12),
-        durationSec: 3120,
-        bodyweightKg: 77.5,
-        exercises: [
-          {
-            exerciseId: 'weighted-pull-up',
-            goalRpe: 8.0,
-            repRange: [6, 10],
-            sets: [
-              { type: 'W', load: 0, reps: 6, rpe: 6.0 },
-              { type: '1', load: 17.5, reps: 8, rpe: 8.0 },
-              { type: '1', load: 17.5, reps: 8, rpe: 8.5 },
-              { type: '1', load: 15, reps: 9, rpe: 8.0 },
-            ],
-          },
-          {
-            exerciseId: 'weighted-dip',
-            goalRpe: 8.5,
-            repRange: [6, 10],
-            sets: [
-              { type: '1', load: 27.5, reps: 9, rpe: 8.5 },
-              { type: '1', load: 27.5, reps: 8, rpe: 8.5 },
-              { type: '1', load: 25, reps: 9, rpe: 8.5 },
-            ],
-          },
-          {
-            exerciseId: 'ring-face-pull',
-            goalRpe: 9.0,
-            repRange: [12, 18],
-            sets: [
-              { type: '1', load: 0, reps: 13, rpe: 8.5 },
-              { type: '1', load: 0, reps: 13, rpe: 9.0 },
-              { type: '1', load: 0, reps: 12, rpe: 9.0 },
-            ],
-          },
-          {
-            exerciseId: 'barbell-ohp',
-            goalRpe: 7.5,
-            repRange: [6, 10],
-            sets: [
-              { type: '1', load: 55, reps: 8, rpe: 7.5 },
-              { type: '1', load: 55, reps: 7, rpe: 8.0 },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'wk-seed-2',
-        templateId: 'tpl-lower-strength',
-        name: 'Lower A — Squat, RDL & Weighted Pistol',
-        date: daysAgoISO(7),
-        durationSec: 2940,
-        bodyweightKg: 77.8,
-        exercises: [
-          {
-            exerciseId: 'barbell-squat',
-            goalRpe: 8.0,
-            repRange: [5, 8],
-            sets: [
-              { type: 'W', load: 80, reps: 5, rpe: 6.0 },
-              { type: '1', load: 115, reps: 6, rpe: 8.0 },
-              { type: '1', load: 115, reps: 6, rpe: 8.5 },
-              { type: '1', load: 110, reps: 7, rpe: 8.0 },
-            ],
-          },
-          {
-            exerciseId: 'romanian-deadlift',
-            goalRpe: 8.0,
-            repRange: [6, 10],
-            sets: [
-              { type: '1', load: 105, reps: 8, rpe: 8.0 },
-              { type: '1', load: 105, reps: 8, rpe: 8.0 },
-              { type: '1', load: 105, reps: 7, rpe: 8.5 },
-            ],
-          },
-          {
-            exerciseId: 'weighted-pistol-squat',
-            goalRpe: 8.0,
-            repRange: [5, 10],
-            sets: [
-              { type: '1', load: 10, reps: 7, rpe: 8.0 },
-              { type: '1', load: 10, reps: 7, rpe: 8.5 },
-            ],
-          },
-          {
-            exerciseId: 'nordic-curl',
-            goalRpe: 8.5,
-            repRange: [4, 8],
-            sets: [
-              { type: '1', load: 0, reps: 6, rpe: 8.5 },
-              { type: '1', load: 0, reps: 5, rpe: 9.0 },
-            ],
-          },
-        ],
-      },
-      {
-        id: 'wk-seed-3',
-        templateId: 'tpl-upper-cali',
-        name: 'Upper A — Weighted Calisthenics & Press',
-        date: daysAgoISO(4),
-        durationSec: 3240,
-        bodyweightKg: 77.9,
-        exercises: [
-          {
-            exerciseId: 'weighted-pull-up',
-            goalRpe: 8.0,
-            repRange: [6, 10],
-            sets: [
-              { type: 'W', load: 0, reps: 6, rpe: 6.0 },
-              { type: '1', load: 20, reps: 7, rpe: 8.0 }, // On target -> suggests +20kg × 8!
-              { type: '1', load: 20, reps: 7, rpe: 8.5 },
-              { type: '1', load: 15, reps: 9, rpe: 7.0 }, // Extra reserve -> suggests +2 reps!
-            ],
-          },
-          {
-            exerciseId: 'weighted-dip',
-            goalRpe: 8.5,
-            repRange: [6, 10],
-            sets: [
-              { type: '1', load: 30, reps: 10, rpe: 8.5 }, // Top of range hit -> suggests +32.5kg!
-              { type: '1', load: 30, reps: 9, rpe: 8.5 },
-              { type: '1', load: 27.5, reps: 9, rpe: 8.5 },
-            ],
-          },
-          {
-            exerciseId: 'ring-face-pull',
-            goalRpe: 9.0,
-            repRange: [12, 18],
-            sets: [
-              { type: '1', load: 0, reps: 14, rpe: 8.5 },
-              { type: '1', load: 0, reps: 14, rpe: 9.0 },
-              { type: '1', load: 0, reps: 13, rpe: 9.0 },
-            ],
-          },
-          {
-            exerciseId: 'barbell-ohp',
-            goalRpe: 7.5,
-            repRange: [6, 10],
-            sets: [
-              { type: '1', load: 60, reps: 8, rpe: 10.0 }, // Overshot RPE 10 vs 7.5 goal -> suggests load deload!
-              { type: '1', load: 57.5, reps: 7, rpe: 9.5 },
-            ],
-          },
-        ],
-      },
-    ],
+    workouts: [],
     activeWorkout: null,
   };
 }
@@ -346,7 +189,7 @@ export function loadState() {
       return seeded;
     }
     const parsed = JSON.parse(raw);
-    return { ...createInitialState(), ...parsed };
+    return { ...createInitialState(), ...parsed, workouts: (parsed.workouts || []).filter(w => !String(w.id).startsWith('wk-seed-')), bodyweightLogs: (parsed.bodyweightLogs || []).filter(b => !/^bw-[1-6]$/.test(String(b.id))) };
   } catch {
     return createInitialState();
   }
