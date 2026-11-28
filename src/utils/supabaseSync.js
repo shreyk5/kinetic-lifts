@@ -110,13 +110,13 @@ export function mergeVaultStates(localState, cloudPayload) {
     primary.workouts || [],
     secondary.workouts || [],
     (w) => w.id
-  ).sort((a, b) => a.date.localeCompare(b.date));
+  ).filter((w) => !String(w.id).startsWith('wk-seed-')).sort((a, b) => a.date.localeCompare(b.date));
 
   const mergedBodyweight = mergeByKeyPreferNewest(
     primary.bodyweightLogs || [],
     secondary.bodyweightLogs || [],
     (b) => b.date
-  ).sort((a, b) => a.date.localeCompare(b.date));
+  ).filter((b) => !/^bw-[1-6]$/.test(String(b.id))).sort((a, b) => a.date.localeCompare(b.date));
 
   const mergedCustomEx = mergeByKeyPreferNewest(
     primary.customExercises || [],
